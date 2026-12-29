@@ -10,13 +10,25 @@ xgb:
 
 training:
   threshold: 0.6
+  split_mode: expanding
+  min_train_seasons: 6
+  dev_size: 1
+  test_size: 1
   n_folds: 10
-  test_size: 4
+  calibration_method: auto
+  calibration_cv_splits: 5
+  early_stopping_rounds: 25
+  baseline_features:
+    - cum_score_dif
+    - game_clock_pressure
   random_seed: 42
 
 data:
   target_team: KC
   target_col: chiefs_win
+  group_col: game_id
+  id_col: play_id
+  time_col: season
   dataset_path: data/pbp_compiled.csv
   r_script_path: data_sourcing.R
   refresh_data: false
